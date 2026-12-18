@@ -25,13 +25,17 @@ class NoteDao {
 
     return notes;
   }
+
+  async updateNote(id:string, data:Note): Promise<NoteDocument | null>{
+    const updateNote = await this.noteModel.findByIdAndUpdate(id, {
+      $set: data
+    },{returnDocument:"after",runValidators:true})
+    
+    return updateNote;
+  }
+  
 }
 
 const NoteDaoInstance = new NoteDao(noteModel);
-
-NoteDaoInstance.createNote({
-  title: "Sample Title",
-  content: "Sample Content",
-});
 
 export default NoteDaoInstance;
